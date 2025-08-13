@@ -38,31 +38,13 @@ This class implements the `Connectable` interface using a `HashMap` where keys a
 - **`Edge` Class:** A simple data structure to represent a weighted edge in the graph, containing the `source`, `target`, and `weight`.
 
 - **`BFS` Class (implements `Iterator<Integer>`):**
+
   - Provides a breadth-first traversal of the graph.
   - It uses a `Queue` (implemented via a `LinkedList`) to keep track of nodes to visit next and a `HashSet` to store visited nodes to avoid cycles and redundant processing.
 
 - **`DFS` Class (implements `Iterator<Integer>`):**
   - Provides a depth-first traversal of the graph.
   - It uses a `Stack` to manage the traversal order and a `HashSet` to keep track of visited nodes. The traversal logic is implemented in a `helper` method that populates a list in DFS order.
-
-## Time and Space Complexity
-
-The comments within the `Connectable.java` file provide a detailed, method-by-method analysis of the time and space complexity. Here is a summary:
-
-| Method                 | Average Time Complexity | Worst-Case Time Complexity | Space Complexity (Average/Worst) | Notes                                                                 |
-| ---------------------- | ----------------------- | -------------------------- | -------------------------------- | --------------------------------------------------------------------- |
-| **`Graph` Operations** |                         |                            |                                  | `N` = number of nodes, `D` = degree of a node (neighbors)             |
-| `addNode`              | O(1)                    | O(N)                       | O(1) / O(N)                      | Worst case occurs on HashMap rehash.                                  |
-| `addEdge`              | O(D)                    | O(D)                       | O(1)                             | Dominated by `containsEdge` check.                                    |
-| `removeNode`           | O(D^2)                  | O(D^2)                     | O(D)                             | Involves iterating through neighbors and calling `removeEdge` on each.|
-| `removeEdge`           | O(D)                    | O(D)                       | O(1)                             | Requires finding the edge in two adjacency lists.                     |
-| `getNeighbors`         | O(D)                    | O(D)                       | O(D)                             | Iterates through the adjacency list.                                  |
-| `isEdge`               | O(D)                    | O(D)                       | O(1)                             | Checks the adjacency list of the source node.                         |
-| `getWeight` / `setWeight`| O(D)                    | O(D)                       | O(1)                             | Requires finding the edge in the adjacency list.                      |
-| `numNodes` / `numEdges`| O(1)                    | O(1)                       | O(1)                             | Stored as variables.                                                  |
-| **Iterators**          |                         |                            |                                  | `V` = Vertices (Nodes), `E` = Edges                                   |
-| `breadthFirstIterator` | O(V + E)                | O(V + E)                   | O(V)                             | Standard BFS complexity.                                              |
-| `depthFirstIterator`   | O(V + E)                | O(V + E)                   | O(V)                             | Standard DFS complexity.                                              |
 
 ## How to Use
 
